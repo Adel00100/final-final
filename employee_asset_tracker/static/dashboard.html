@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | CorpGear Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<link rel="stylesheet" href="/static/css/light.css?v=20261208-ux2">
+	<link rel="stylesheet" href="/static/css/dark.css?v=20261208-ux2">
+</head>
+<body class="workspace-app dashboard-shell">
+  <header class="navbar navbar-expand-lg navbar-light app-navbar sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="dashboard.html"><span class="brand-mark" aria-hidden="true"></span>CorpGear <span class="brand-light">Hub</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <nav class="collapse navbar-collapse" id="navbarNav" aria-label="Main navigation">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="dashboard.html">Overview</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="assets.html">Inventory</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="emp_mock.html">Employees</a>
+          </li>
+          <li class="nav-item" id="admin-users-nav" hidden><a class="nav-link" href="admin-users.html">Add users</a></li>
+          <li class="nav-item"><a class="nav-link" href="change-password.html">Change password</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="assign-asset.html">Assign device</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="login.html">Logout</a>
+          </li>
+          <li class="nav-item theme-item">
+            <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+              <span class="knob">
+                <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <main class="dashboard-page container-fluid" aria-labelledby="page-title">
+    <section class="dashboard welcome" aria-labelledby="page-title">
+      <div><p class="eyebrow">CORPGEAR HUB <span>/</span> OPERATIONS</p><h1 class="card-title" id="page-title">Good morning, Adel</h1><p class="intro card-text">Here’s the current picture of your company hardware.</p></div>
+      <div class="dashboard-actions"><span class="today-label"><span aria-hidden="true">●</span> <time id="today-date"></time><span class="today-time" id="today-time"></span></span><a class="button-secondary" href="assets.html">Browse inventory</a><a class="button-secondary" id="dashboard-add-users" href="admin-users.html" hidden>Add users</a><a class="button-primary" href="assign-asset.html?mode=new">+ Register asset</a></div>
+    </section>
+
+    <section class="dashboard stats" aria-labelledby="stats-title">
+      <h2 class="card-title" id="stats-title">At a glance</h2>
+      <div class="row g-3">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <a class="card stat-card stat-button" href="emp_mock.html">
+            <div class="card-body">
+              <h3 class="stat-label">Employees</h3>
+              <p class="stat-value" id="dashboard-employees">6</p>
+              <p class="stat-detail">Across 4 offices</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <a class="card stat-card stat-button" href="assets.html">
+            <div class="card-body">
+              <h3 class="stat-label">Assets</h3>
+              <p class="stat-value" id="dashboard-assets">12</p>
+              <p class="stat-detail">Registered devices</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <a class="card stat-card stat-button" href="assets.html?status=assigned">
+            <div class="card-body">
+              <h3 class="stat-label">Assigned assets</h3>
+              <p class="stat-value" id="dashboard-assigned">9</p>
+              <p class="stat-detail">With an employee</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+          <a class="card stat-card stat-button" href="assets.html?status=available">
+            <div class="card-body">
+              <h3 class="stat-label">Available assets</h3>
+              <p class="stat-value" id="dashboard-available">3</p>
+              <p class="stat-detail">Ready to assign</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-insights" aria-label="Inventory health">
+      <div class="inventory-health">
+        <div class="insight-heading"><div><p class="eyebrow">INVENTORY HEALTH</p><h2>Assignment mix</h2><p id="dashboard-offices">4 offices represented</p></div><a class="text-link" href="assets.html">View inventory <span aria-hidden="true">→</span></a></div>
+        <div class="assignment-meter" role="img" aria-label="Asset assignment distribution"><span class="meter-assigned" id="meter-assigned"></span><span class="meter-storage" id="meter-storage"></span></div>
+        <div class="meter-legend"><span><i class="legend-dot dot-assigned"></i>Assigned <strong id="legend-assigned">9</strong></span><span><i class="legend-dot dot-storage"></i>In storage <strong id="legend-storage">3</strong></span><span class="meter-total" id="dashboard-total">12 total devices</span></div>
+      </div>
+      <aside class="warranty-watch" aria-labelledby="warranty-title"><div class="insight-heading"><div><p class="eyebrow">IT AUDIT</p><h2 id="warranty-title">Warranty watch</h2><p id="warranty-count">Checking upcoming expirations…</p></div><span class="watch-mark" aria-hidden="true">!</span></div><ul id="warranty-list" class="warranty-list"><li>Checking warranty dates...</li></ul><div class="warranty-actions"><a class="button-primary warranty-expiring-button" href="assets.html?warranty=expiring">About to expire <span class="warranty-expiring-count" id="warranty-expiring-count" aria-live="polite">0</span></a><a class="text-link" href="assets.html">Review all assets <span aria-hidden="true">→</span></a></div></aside>
+    </section>
+
+    <section class="assignment-panel" aria-labelledby="assignments-title">
+      <div class="assignment-heading">
+        <div>
+          <h2 class="assignment-title" id="assignments-title">Recent Asset Assignments</h2>
+          <p class="assignment-subtitle">Latest asset allocation records</p>
+        </div>
+        <span class="recent-count" id="dashboard-recent-count">5 recent assignments</span>
+      </div>
+      <div class="table-responsive">
+        <table class="assignment-table">
+          <thead>
+            <tr><th scope="col">Employee</th><th scope="col">Asset</th><th scope="col">Asset ID</th><th scope="col">Assigned date</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="recent-assignments">
+            <tr><td><div class="employee-cell">
+              <span class="employee-avatar avatar" aria-hidden="true">AH</span>
+              <span class="employee-details">Adel Ahmed<small>Engineering</small></span>
+            </div>
+          </td><td>Dell Latitude 5420</td><td>
+            <span class="asset-code">AST-1024</span>
+          </td><td><time datetime="2026-09-28">Sep 28, 2026</time>
+          </td><td><span class="status-badge status-active">Active</span></td></tr>
+            <tr><td><div class="employee-cell">
+              <span class="employee-avatar avatar" aria-hidden="true">SM</span>
+
+              <span class="employee-details">Sara Mohamed<small>Marketing</small>
+              </span>
+            </div>
+          </td><td>iPhone 15</td>
+          <td><span class="asset-code">AST-1025</span></td>
+          <td><time datetime="2026-09-27">Sep 27, 2026</time></td>
+          <td><span class="status-badge status-active">Active</span></td></tr>
+            <tr><td><div class="employee-cell">
+              <span class="employee-avatar avatar" aria-hidden="true">OA</span>
+
+              <span class="employee-details">Omar Ali<small>Operations</small></span></div></td>
+              <td>HP Monitor 27&quot;</td><td><span class="asset-code">AST-1026</span></td
+                ><td><time datetime="2026-09-25">Sep 25, 2026</time></td>
+                <td><span class="status-badge status-active">Active</span>
+                </td></tr>
+            <tr><td><div class="employee-cell">
+              <span class="employee-avatar avatar" aria-hidden="true">LI</span>
+
+              <span class="employee-details">Layla Ibrahim<small>Finance</small></span>
+            </div></td>
+            <td>MacBook Pro 14&quot;</td>
+            <td><span class="asset-code">AST-1027</span></td>
+            <td><time datetime="2026-09-22">Sep 22, 2026</time></td>
+            <td><span class="status-badge status-active">Active</span></td></tr>
+            <tr><td>
+              <div class="employee-cell">
+                <span class="employee-avatar avatar" aria-hidden="true">KN</span>
+
+                <span class="employee-details">Khalid Nasser<small>IT Support</small></span>
+              </div></td>
+              <td>Logitech MX Keys</td>
+              <td><span class="asset-code">AST-1028</span></td>
+              <td><time datetime="2026-09-20">Sep 20, 2026</time></td>
+              <td><span class="status-badge status-returned">Returned</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/static/js/tracker.js?v=20261208-ux1"></script>
+  <script>
+  </script>
+
+
+
+
+</body>
+</html>

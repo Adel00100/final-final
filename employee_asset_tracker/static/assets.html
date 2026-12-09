@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset Directory | CorpGear Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="/static/css/light.css?v=20261208-ux2">
+  <link rel="stylesheet" href="/static/css/dark.css?v=20261208-ux2">
+</head>
+<body class="workspace-app">
+  <header class="navbar navbar-expand-lg navbar-light app-navbar sticky-top">
+    <div class="container-fluid workspace-nav">
+      <a class="navbar-brand" href="dashboard.html"><span class="brand-mark" aria-hidden="true"></span>CorpGear <span class="brand-light">Hub</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <nav class="collapse navbar-collapse" id="navbarNav" aria-label="Main navigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Overview</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="assets.html">Inventory</a></li>
+          <li class="nav-item"><a class="nav-link" href="emp_mock.html">Employees</a></li>
+          <li class="nav-item" id="admin-users-nav" hidden><a class="nav-link" href="admin-users.html">Add users</a></li>
+          <li class="nav-item"><a class="nav-link" href="change-password.html">Change password</a></li>
+          <li class="nav-item"><a class="nav-link nav-action" href="assign-asset.html?mode=new">Add asset <span aria-hidden="true">+</span></a></li>
+          <li class="nav-item theme-item"><button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4-1.4M2 12h2M20 12h2M4.9 19.1l-1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></span></button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace-page" aria-labelledby="page-title">
+    <div class="page-heading">
+      <div><p class="eyebrow">ASSET OPERATIONS <span>/</span> INVENTORY</p><h1 id="page-title">Asset directory</h1><p class="page-intro">One clear view of company hardware, ownership, and warranty coverage.</p></div>
+      <a class="button-primary" href="assign-asset.html?mode=new"><span aria-hidden="true">+</span> Register asset</a>
+    </div>
+
+    <section class="directory-section" aria-labelledby="inventory-title">
+      <div class="section-toolbar">
+        <div><h2 id="inventory-title">All assets</h2><p id="asset-count" aria-live="polite">Loading assets</p></div>
+        <span class="demo-note">DEMO INVENTORY</span>
+      </div>
+      <form class="filter-bar" id="asset-filters" role="search">
+        <div class="filter-search"><label for="asset-search">Search</label><input id="asset-search" type="search" placeholder="Tag, model, or employee"></div>
+        <div><label for="manufacturer-filter">Manufacturer</label><select id="manufacturer-filter"><option value="">All manufacturers</option></select></div>
+        <div><label for="office-filter">Office</label><select id="office-filter"><option value="">All offices</option></select></div>
+        <div><label for="status-filter">Status</label><select id="status-filter"><option value="">All assets</option><option value="assigned">Assigned</option><option value="returning">Returning to Storage</option><option value="storage">In storage</option></select></div>
+          <div><label for="warranty-filter">Warranty</label><select id="warranty-filter"><option value="">All warranties</option><option value="expiring">Due in the next 30 days</option><option value="expired">Expired</option><option value="covered">In coverage</option></select></div>
+        <button class="filter-clear" id="reset-filters" type="reset">Clear filters</button>
+      </form>
+      <div class="table-responsive">
+        <table class="assignment-table directory-table">
+          <thead><tr><th scope="col">Asset</th><th scope="col">Make / model</th><th scope="col">Assigned to</th><th scope="col">Office</th><th scope="col">Purchase date</th><th scope="col">Expected return</th><th scope="col">Warranty expires</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
+          <tbody id="asset-table-body"><tr><td colspan="9">Loading inventory...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="page-footnote">Inventory data is connected to the project database.</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/static/js/tracker.js?v=20261208-ux1"></script>
+</body>
+</html>
